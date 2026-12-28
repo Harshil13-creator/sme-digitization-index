@@ -155,7 +155,7 @@ def main():
     if not result["enough_data"]:
         print(
             f"Only {result['n']} valid responses, need at least "
-            f"{MIN_RESPONSES_FOR_CORRELATION} for a meaningful correlation. "
+            f"{MIN_RESPONSES_FOR_CORRELATION} complete observations before computing correlations. "
             "Collect more data before drawing conclusions."
         )
         return

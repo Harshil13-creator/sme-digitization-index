@@ -29,5 +29,25 @@ Format: in-person or phone, ~5–7 minutes. Can be run as a Google Form or paper
 13. If digitized: was it worth the cost, in your own words?
 
 ## Consent line (read before starting)
-"This is for a student research project on small business digitization in Sudurpashchim. Your business
-name won't be published, responses are used in aggregate only. Can I ask a few questions?"
+"This is for a student research project on small business digitization in Sudurpashchim. Taking part
+is voluntary. You can skip any question or stop at any time. This will not affect any service you
+receive from Inara Tech. Your business name won't be published; results will be reported in aggregate.
+Can I ask a few questions?"
+
+Only proceed after verbal consent. Do not record the business name, phone number, or payment
+details in the response CSV. Use an anonymous response ID.
+
+## Recording responses
+
+- Use `agriculture` for agriculture/agro businesses; use a consistent sector label across interviews.
+- Record each digitization answer as `1` for yes, `0` for no, or leave it blank if skipped/unknown.
+  All five answers are needed for an index score. A blank is never a no.
+- Use revenue codes `increased_significantly`, `increased_somewhat`, `stayed_same`,
+  `decreased_somewhat`, `decreased_significantly`, or `dont_know`. Use `dont_know`
+  for a skipped revenue question, too; it is excluded from the outcome analysis.
+- If a firm is under 12 months old, record `dont_know` for the 12-month outcome rather
+  than comparing different reference periods.
+- Firm age, employee count, and sector are required by the analysis loader. If a respondent
+  skips one, keep the incomplete response separately; do not invent a value to make it load.
+- Notes must not contain information that identifies a business or owner. Keep recruitment
+  contacts and any service records outside the research repository.

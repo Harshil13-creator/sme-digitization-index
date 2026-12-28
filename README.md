@@ -1,69 +1,83 @@
-# SME Digitization Index: Sudurpashchim Province, Nepal
+# SME Digitization Index
 
-Every web agency pitch to a small business owner is some version of "go digital, grow your
-business." Mine included. Nobody backs that up with actual local evidence, so I'm collecting
-it myself: does digital adoption (a website, online payments, inventory software) actually
-correlate with revenue growth for small businesses in far-western Nepal, or are shop owners
-paying agencies like mine for tools that don't move the needle?
+Every web agency pitch to a small business owner is some version of "go
+digital, grow your business." Mine included. Nobody backs that up with actual
+local evidence, so I'm collecting it myself: does digital adoption (a website,
+online payments, inventory software) actually correlate with revenue growth
+for small businesses in far-western Nepal, or are shop owners paying agencies
+like mine for tools that don't move the needle?
+
+**No real survey responses have been collected yet** — what's here is the
+questionnaire and the analysis pipeline, built and tested, waiting on data.
 
 ## Why this, specifically
 
-National-level "digital divide" studies on Nepal exist, but none of them break down below
-district aggregates, and none cover Sudurpashchim Province at all. I have something those
-studies don't: real relationships with business owners in and around Dhangadhi, several of
-them already Inara Tech clients, who'll actually talk to me and let me ask about their numbers.
+National-level "digital divide" studies on Nepal exist, but none of them break
+down below district aggregates, and none cover Sudurpashchim Province at all.
+I have something those studies don't: real relationships with business owners
+in and around Dhangadhi, several of them already Inara Tech clients, who'll
+actually talk to me and let me ask about their numbers.
 
-## Method
+## The plan
 
-1. Survey 40 to 80 small businesses (retail, trade, agro, services) in Dhangadhi and
-   Sudurpashchim on:
-   - current digitization level (website, digital payments, inventory/accounting software,
-     active social media), see `survey/questionnaire.md`
-   - self-reported revenue trend over the last 12 months
-   - basic firm info (sector, age, employee count)
-2. Score each business on a composite Digitization Index, 0 to 100, see
-   `analysis/digitization_index.py`
-3. Check whether the index correlates with revenue growth (Pearson and Spearman, since
-   revenue trend is an ordinal self-report, not a clean continuous number), then run that
-   same relationship adjusted for firm age and sector via OLS, with 95% confidence intervals
-4. Report what I find, even if it's "no correlation" or "not estimable with this sample size."
-   Those are real, useful answers too, not failures to hide
+Survey 40-80 businesses, 1-50 employees, recruited through local contacts
+including Inara Tech relationships — so yes, a convenience sample, not a
+random one. People can skip questions or stop whenever. See
+[the questionnaire](survey/questionnaire.md).
 
-## Running the analysis
+The index itself is five yes/no questions, each worth 20 points: website,
+digital payments, inventory/accounting software, active social media, selling
+online. Skip a question and that response just doesn't get scored rather than
+counting as a no.
+
+The outcome is self-reported revenue trend over the last 12 months, coded -2
+to +2. I run both Pearson and Spearman (revenue trend is ordinal, not a clean
+number, so Spearman matters here), then an OLS regression adjusted for firm
+age and sector. A 20-point swing in the index is one more tool adopted — the
+regression coefficient is in revenue-score units, not percent growth.
+
+## Running it
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python analysis/digitization_index.py data/responses_template.csv  # fails on purpose, only SAMPLE rows exist
-python -m pytest  # 23 tests: input validation, scoring, correlation, and the regression
+python -m pytest
+python analysis/digitization_index.py path/to/responses.csv
 ```
 
-## Status
+`data/responses_template.csv` only has SAMPLE rows right now — the loader
+drops those and refuses to run on a sample-only file. It also checks for the
+right columns, unique IDs, sane firm-age/employee numbers, and valid revenue
+codes before anything gets scored. Keep response IDs anonymous, keep contact
+info out of this repo entirely, and publish aggregates, never raw identifiable
+responses.
 
-- [ ] Finalize survey instrument
-- [ ] Collect responses (target: 40-80 businesses)
-- [ ] Clean and score data
-- [ ] Run the correlation/regression
-- [ ] Write up what it actually shows
+## Reading the results honestly
 
-## Layout
+The script won't compute a correlation below 10 complete responses — that's a
+floor so the math doesn't break, not a claim that 10 is "enough" for anything
+meaningful. The adjusted model needs enough independent variation to even run;
+if it can't, it says so instead of printing a number anyway.
 
-```
-survey/      the questionnaire used for data collection
-data/        raw and cleaned responses (template only until real data comes in)
-analysis/    scoring and statistical analysis
-```
+Revenue trend is ordinal. Coding it as a number for Pearson/OLS assumes the
+gaps between categories are roughly equal, which is a real assumption, not a
+fact — Spearman sidesteps that. And the regression's confidence intervals
+assume independent, equally-variable errors, which may or may not hold at this
+sample size.
 
-## Caveats, stated up front
+Bigger picture: self-reported answers, a sample recruited through people I
+already know, one point in time — none of that supports "digitization causes
+revenue growth." At best this shows whether the two move together in this
+particular sample. That's still worth knowing, just not more than that.
 
-This is exploratory, not causal. Self-reported ordinal revenue trends and a convenience sample
-of businesses with Inara Tech ties cannot establish that digitization causes revenue growth,
-only whether the two move together in this sample. The regression's confidence intervals also
-assume independent, equally-variable residuals, an assumption worth stating rather than hiding.
+## Where this stands
 
-## On the data
+- [x] Questionnaire and response template drafted
+- [x] Validation, scoring, correlation, and regression pipeline built and tested
+- [ ] Pilot the questionnaire, fix whatever's confusing
+- [ ] Actually collect 40-80 responses, with consent
+- [ ] Check for missing data, run the real analysis
+- [ ] Write up what it actually shows, including if it's nothing
 
-`data/responses_template.csv` right now has only column headers and rows marked **SAMPLE**, to
-show the schema. No real responses yet. Every number that ends up in this repo is either from
-an actual survey response (business names anonymized) or explicitly marked as a placeholder.
-Nothing here gets presented as real until it is.
+Nothing to report yet. That's the honest status, not a placeholder.
