@@ -23,9 +23,11 @@ them already Inara Tech clients, who'll actually talk to me and let me ask about
    - basic firm info (sector, age, employee count)
 2. Score each business on a composite Digitization Index, 0 to 100, see
    `analysis/digitization_index.py`
-3. Check whether the index actually correlates with revenue growth, controlling for sector and
-   firm age
-4. Report what I find, even if it's "no correlation." That's a real, useful answer too
+3. Check whether the index correlates with revenue growth (Pearson and Spearman, since
+   revenue trend is an ordinal self-report, not a clean continuous number), then run that
+   same relationship adjusted for firm age and sector via OLS, with 95% confidence intervals
+4. Report what I find, even if it's "no correlation" or "not estimable with this sample size."
+   Those are real, useful answers too, not failures to hide
 
 ## Running the analysis
 
@@ -33,7 +35,7 @@ them already Inara Tech clients, who'll actually talk to me and let me ask about
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python analysis/digitization_index.py data/responses_template.csv  # fails on purpose, only SAMPLE rows exist
-python -m pytest  # 6 tests on the scoring and correlation logic
+python -m pytest  # 23 tests: input validation, scoring, correlation, and the regression
 ```
 
 ## Status
@@ -51,6 +53,13 @@ survey/      the questionnaire used for data collection
 data/        raw and cleaned responses (template only until real data comes in)
 analysis/    scoring and statistical analysis
 ```
+
+## Caveats, stated up front
+
+This is exploratory, not causal. Self-reported ordinal revenue trends and a convenience sample
+of businesses with Inara Tech ties cannot establish that digitization causes revenue growth,
+only whether the two move together in this sample. The regression's confidence intervals also
+assume independent, equally-variable residuals, an assumption worth stating rather than hiding.
 
 ## On the data
 
