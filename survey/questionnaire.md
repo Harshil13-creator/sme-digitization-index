@@ -8,6 +8,9 @@ Format: in-person or phone, ~5–7 minutes. Can be run as a Google Form or paper
 2. Years in operation
 3. Number of employees (incl. owner)
 4. Approximate monthly revenue band (optional, can refuse): <25K / 25K–100K / 100K–500K / 500K+ (NPR)
+5. Is this business a current or former Inara Tech client? (yes/no) — record even though it's
+   obvious to the interviewer, because it has to be in the data, not just in my head, for the
+   interviewer-bias check in the analysis to mean anything.
 
 ## B. Digitization level (each scored 0 or 1, unless noted)
 5. Does the business have a website? (0/1)
@@ -34,11 +37,20 @@ is voluntary. You can skip any question or stop at any time. This will not affec
 receive from Inara Tech. Your business name won't be published; results will be reported in aggregate.
 Can I ask a few questions?"
 
+**For Inara Tech clients specifically**: also say so explicitly — "I'm asking you partly because
+your business works with my company, and I want to be upfront that this could make you want to tell
+me digitization helped even if you're not sure it did. Please answer as honestly as you would to a
+stranger." Getting this on the record, and recording who's a client, is what lets the analysis check
+whether client answers actually look different from non-client answers, instead of just hoping they
+don't.
+
 Only proceed after verbal consent. Do not record the business name, phone number, or payment
 details in the response CSV. Use an anonymous response ID.
 
 ## Recording responses
 
+- Record `is_inara_client` as `1` or `0` for every response, no exceptions — this is what lets the
+  analysis test whether being my client changes the answer, instead of just assuming it doesn't.
 - Use `agriculture` for agriculture/agro businesses; use a consistent sector label across interviews.
 - Record each digitization answer as `1` for yes, `0` for no, or leave it blank if skipped/unknown.
   All five answers are needed for an index score. A blank is never a no.

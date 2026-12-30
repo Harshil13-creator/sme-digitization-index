@@ -1,4 +1,4 @@
-response_id,sector,years_operating,employees,revenue_band,has_website,accepts_digital_payment,has_inventory_software,active_social_media,sells_online_platform,revenue_trend,recent_digital_adoption,notes
-SAMPLE-1,retail,5,3,25K-100K,0,1,0,1,0,increased_somewhat,,SAMPLE ROW - not a real response - illustrates schema only
-SAMPLE-2,construction,12,8,100K-500K,1,1,1,0,0,stayed_same,,SAMPLE ROW - not a real response - illustrates schema only
-SAMPLE-3,agro,2,2,<25K,0,0,0,0,0,decreased_somewhat,,SAMPLE ROW - not a real response - illustrates schema only
+response_id,sector,years_operating,employees,revenue_band,is_inara_client,has_website,accepts_digital_payment,has_inventory_software,active_social_media,sells_online_platform,revenue_trend,recent_digital_adoption,notes
+SAMPLE-1,retail,5,3,25K-100K,1,0,1,0,1,0,increased_somewhat,,SAMPLE ROW - not a real response - illustrates schema only
+SAMPLE-2,construction,12,8,100K-500K,0,1,1,1,0,0,stayed_same,,SAMPLE ROW - not a real response - illustrates schema only
+SAMPLE-3,agro,2,2,<25K,0,0,0,0,0,0,decreased_somewhat,,SAMPLE ROW - not a real response - illustrates schema only
